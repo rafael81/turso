@@ -188,6 +188,7 @@ impl AllViewsTxState {
     }
 
     /// Restore a previously captured transaction-delta snapshot.
+    #[allow(clippy::arc_with_non_send_sync)]
     pub(crate) fn restore(&self, snapshot: AllViewsTxStateSnapshot) {
         let mut states = self.states.borrow_mut();
         states.clear();
